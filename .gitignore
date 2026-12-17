@@ -1,0 +1,20 @@
+# Build output, logs, and local tooling
+build/
+dist/
+tools/
+*.log
+*.tmp
+*.bak
+*.redscripts
+*.redscripts.bk
+
+# NexusMods staging and local docs
+nexusmods/
+docs/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
