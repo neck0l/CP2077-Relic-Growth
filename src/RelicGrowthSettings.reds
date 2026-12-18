@@ -193,7 +193,7 @@ public class RelicGrowthSettings extends ScriptableSystem {
     this.m_playerDetachedCallbackID = 0u;
   }
 
-  private func OnPlayerAttached(playerPuppet: GameObject) {
+  private func OnPlayerAttached(playerPuppet: ref<GameObject>) {
     if !IsDefined(playerPuppet) || !playerPuppet.IsPlayer() {
       return;
     }
@@ -201,7 +201,7 @@ public class RelicGrowthSettings extends ScriptableSystem {
     this.m_suppressedNotifications = 0;
   }
 
-  private func OnPlayerDetached(playerPuppet: GameObject) {
+  private func OnPlayerDetached(playerPuppet: ref<GameObject>) {
     let current: wref<GameObject> = this.m_player;
     if IsDefined(current) && IsDefined(playerPuppet) && current.GetEntityID() != playerPuppet.GetEntityID() {
       return;
@@ -223,7 +223,7 @@ public class RelicGrowthSettings extends ScriptableSystem {
     return false;
   }
 
-  public func HandleTargetNeutralized(player: PlayerPuppet, evt: TargetNeutraliziedEvent) -> Void {
+  public func HandleTargetNeutralized(player: ref<PlayerPuppet>, evt: ref<TargetNeutraliziedEvent>) -> Void {
     if !this.enabled || !IsDefined(player) || !IsDefined(evt) {
       return;
     }
@@ -239,8 +239,8 @@ public class RelicGrowthSettings extends ScriptableSystem {
       return;
     }
 
-    let victimEntity: Entity = GameInstance.FindEntityByID(game, evt.targetID);
-    let victim: ScriptedPuppet = victimEntity as ScriptedPuppet;
+    let victimEntity: ref<Entity> = GameInstance.FindEntityByID(game, evt.targetID);
+    let victim: ref<ScriptedPuppet> = victimEntity as ScriptedPuppet;
     if !IsDefined(victim) || victim.IsPlayer() {
       return;
     }
@@ -265,7 +265,7 @@ public class RelicGrowthSettings extends ScriptableSystem {
       return;
     }
 
-    let data: PlayerDevelopmentData = PlayerDevelopmentSystem.GetData(player);
+    let data: ref<PlayerDevelopmentData> = PlayerDevelopmentSystem.GetData(player);
     if !IsDefined(data) {
       return;
     }
@@ -301,7 +301,7 @@ public class RelicGrowthSettings extends ScriptableSystem {
     ArrayPush(this.m_countedVictims, victimID);
   }
 
-  private func GetEnemyMultiplier(victim: ScriptedPuppet) -> Int32 {
+  private func GetEnemyMultiplier(victim: ref<ScriptedPuppet>) -> Int32 {
     if victim.IsBoss() || victim.IsMaxTac() || victim.IsCharacterCyberpsycho() {
       return Max(0, this.bossMultiplier);
     }
@@ -328,14 +328,14 @@ public class RelicGrowthSettings extends ScriptableSystem {
     return (base + extra) * 100;
   }
 
-  private func GetUsefulPointBudget(data: PlayerDevelopmentData) -> Int32 {
+  private func GetUsefulPointBudget(data: ref<PlayerDevelopmentData>) -> Int32 {
     let remainingCost: Int32 = this.GetRemainingRelicPointCost(data);
     let available: Int32 = data.GetDevPoints(gamedataDevelopmentPointType.Espionage);
     return Max(0, remainingCost - available);
   }
 
   // Total Espionage points still needed to buy every Relic perk.
-  private func GetRemainingRelicPointCost(data: PlayerDevelopmentData) -> Int32 {
+  private func GetRemainingRelicPointCost(data: ref<PlayerDevelopmentData>) -> Int32 {
     let remaining: Int32 = 0;
     remaining += this.GetPerkRemainingCost(data, gamedataNewPerkType.Espionage_Central_Milestone_1, 3);
     remaining += this.GetPerkRemainingCost(data, gamedataNewPerkType.Espionage_Left_Milestone_Perk, 3);
@@ -350,7 +350,7 @@ public class RelicGrowthSettings extends ScriptableSystem {
   }
 
   private func GetPerkRemainingCost(
-    data: PlayerDevelopmentData,
+    data: ref<PlayerDevelopmentData>,
     perkType: gamedataNewPerkType,
     costPerLevel: Int32
   ) -> Int32 {
@@ -363,7 +363,7 @@ public class RelicGrowthSettings extends ScriptableSystem {
     return Max(0, maxLevel - owned) * costPerLevel;
   }
 
-  private func ProcessProgress(player: PlayerPuppet, data: PlayerDevelopmentData) -> Void {
+  private func ProcessProgress(player: ref<PlayerPuppet>, data: ref<PlayerDevelopmentData>) -> Void {
     let granted: Int32 = 0;
     while this.m_progressUnits >= this.GetCurrentThresholdUnits() && granted < 50 {
       if this.stopWhenTreeMaxed {
@@ -387,13 +387,13 @@ public class RelicGrowthSettings extends ScriptableSystem {
     let directAmount: Int32 = granted - requestAmount;
 
     if requestAmount > 0 {
-      let devSystem: PlayerDevelopmentSystem = PlayerDevelopmentSystem.GetInstance(player);
+      let devSystem: ref<PlayerDevelopmentSystem> = PlayerDevelopmentSystem.GetInstance(player);
       if IsDefined(devSystem) {
         if !this.nativeNotification {
           this.m_suppressedNotifications += 1;
         }
-        let request: AddDevelopmentPoints = new AddDevelopmentPoints();
-        let playerObj: GameObject = player;
+        let request: ref<AddDevelopmentPoints> = new AddDevelopmentPoints();
+        let playerObj: ref<GameObject> = player;
         request.Set(playerObj, requestAmount, gamedataDevelopmentPointType.Espionage);
         devSystem.QueueRequest(request);
       } else {

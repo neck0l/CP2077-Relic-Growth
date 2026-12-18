@@ -2,7 +2,7 @@
 
 Earn Relic (Espionage) perk points organically through combat in Cyberpunk 2077. Defeating enemies builds progress toward the next point, with harder enemies contributing more. Points are granted through the same vanilla path used by Relic Data Terminals, including the native RelicUp notification and sound.
 
-Tested on Cyberpunk 2077 2.51.
+Tested on Cyberpunk 2077 2.51. Compatible with redscript 0.5.32 (the build currently published on NexusMods) and redscript 1.0.5 (GitHub).
 
 NexusMods page: https://www.nexusmods.com/cyberpunk2077/mods/41581
 
@@ -68,7 +68,7 @@ Find **Relic Growth** in Mod Settings. Defaults are shown below.
 
 ## Requirements
 
-- [redscript](https://github.com/jac3km4/redscript/releases)
+- [redscript](https://github.com/jac3km4/redscript/releases) 0.5.32 or newer (both the NexusMods 0.5.32 build and GitHub 1.0.5 are supported)
 - [Mod Settings](https://github.com/jackhumbert/mod_settings/releases) (which requires [RED4ext](https://github.com/WopsS/RED4ext/releases))
 
 ArchiveXL, TweakXL, Codeware and Cyber Engine Tweaks are not required.
@@ -76,7 +76,7 @@ ArchiveXL, TweakXL, Codeware and Cyber Engine Tweaks are not required.
 ## Install
 
 1. Install redscript, RED4ext, and Mod Settings.
-2. Extract `RelicGrowth-v1.0.0.zip` into your Cyberpunk 2077 game folder (the folder containing `bin`, `r6`, and `engine`). The archive contains only `r6\scripts\RelicGrowth\RelicGrowthSettings.reds` and `r6\scripts\RelicGrowth\RelicGrowthHooks.reds`.
+2. Extract `RelicGrowth-v1.0.1.zip` into your Cyberpunk 2077 game folder (the folder containing `bin`, `r6`, and `engine`). The archive contains only `r6\scripts\RelicGrowth\RelicGrowthSettings.reds` and `r6\scripts\RelicGrowth\RelicGrowthHooks.reds`.
 
 The toggles appear under **Mod Settings -> Relic Growth**.
 
@@ -86,10 +86,11 @@ Delete `r6\scripts\RelicGrowth\`. Earned Relic points stay in your save; any par
 
 ## Build verification
 
-- Strict `redscript-cli.exe` compile with all warnings enabled: 0 warnings, 0 errors.
-- Official `scc.exe` compile against the actual game directory: 0 warnings, 0 errors.
+- redscript 0.5.32 (NexusMods latest) compile: 0 errors.
+- Strict `redscript-cli.exe` 1.0.5 compile with all warnings enabled: 0 warnings, 0 errors.
+- Official `scc.exe` 1.0.5 compile: 0 warnings, 0 errors.
 - Compiled bundle decompiled and verified: both wrappers, the persistent `RelicGrowthSettings` system and all 11 Mod Settings entries are present.
-- Tested in-game on Cyberpunk 2077 2.51.
+- v1.0.0 tested in-game on Cyberpunk 2077 2.51; v1.0.1 only adds explicit `ref<>` annotations and wrapper visibility cleanup, with no gameplay or save-format changes.
 
 ## License
 
